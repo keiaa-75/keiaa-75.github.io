@@ -20,8 +20,7 @@
 <svelte:window onresize={() => window.matchMedia('(min-width: 48rem)').matches && menu.close()} />
 
 {#snippet brand()}
-    <a href="/" onclick={() => menu.close()} class="flex items-center gap-3 font-heading text-2xl">
-        <img src="/img/avatar.jpg" alt="" width="36" height="36" class="size-9 rounded-full object-cover" />
+    <a href="/" onclick={() => menu.close()} class="justify-self-center font-heading text-lg font-bold">
         Keiaa
     </a>
 {/snippet}
@@ -44,24 +43,24 @@
 {/snippet}
 
 <header class="border-b border-rule">
-    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
-        {@render brand()}
-
-        <nav aria-label="Main" class="hidden md:block">
-            {@render links('flex gap-8', 'py-1')}
-        </nav>
-
+    <div class="mx-auto grid h-14 max-w-5xl grid-cols-[2.5rem_1fr_2.5rem] items-center px-3 md:flex md:justify-between md:px-5">
         <button
             type="button"
-            class="-mr-2 p-2 md:hidden"
+            class="p-2 text-ink/60 md:hidden"
             aria-label="Open menu"
             aria-haspopup="dialog"
             onclick={() => menu.showModal()}
         >
-            <svg viewBox="0 0 24 24" class="size-6" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M3 6h18M3 12h18M3 18h18" />
+            <svg viewBox="0 0 24 24" class="size-5" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
             </svg>
         </button>
+
+        {@render brand()}
+
+        <nav aria-label="Main" class="hidden md:block">
+            {@render links('flex gap-6', 'py-1 text-base')}
+        </nav>
     </div>
 </header>
 
@@ -70,16 +69,16 @@
     aria-label="Menu"
     class="m-0 h-dvh max-h-none w-full max-w-none bg-paper text-ink"
 >
-    <div class="flex h-16 items-center justify-between border-b border-rule px-5">
-        {@render brand()}
-        <button type="button" class="-mr-2 p-2" aria-label="Close menu" onclick={() => menu.close()}>
-            <svg viewBox="0 0 24 24" class="size-6" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <div class="grid h-14 grid-cols-[2.5rem_1fr_2.5rem] items-center border-b border-rule px-3">
+        <button type="button" class="p-2 text-ink/60" aria-label="Close menu" onclick={() => menu.close()}>
+            <svg viewBox="0 0 24 24" class="size-5" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M5 5l14 14M19 5L5 19" />
             </svg>
         </button>
+        {@render brand()}
     </div>
 
-    <nav aria-label="Main" class="px-5 py-8">
-        {@render links('space-y-4', 'py-1 font-heading text-3xl')}
+    <nav aria-label="Main" class="px-5 py-6">
+        {@render links('space-y-3', 'py-1 text-lg')}
     </nav>
 </dialog>
