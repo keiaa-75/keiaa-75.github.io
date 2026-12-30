@@ -26,33 +26,38 @@
     ];
 </script>
 
-<h1>Hi, I'm Keiaa!</h1>
-<p class="mt-3 text-xl">Let's create our tomorrow.</p>
+<div class="rounded-lg border border-rule bg-card p-6 md:p-8">
+    <h1>Hi, I'm Keiaa.</h1>
+    <p class="mt-3 text-xl">Let's create our tomorrow.</p>
 
-<ul class="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-    {#each links as { href, label, icon } (label)}
-        <li>
-            <a {href} class="flex items-center gap-2 text-ink no-underline hover:text-accent">
-                <Icon name={icon} class="size-5" />
-                {label}
-            </a>
-        </li>
-    {/each}
-</ul>
+    <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+        {#each links as { href, label, icon } (label)}
+            <li>
+                <a {href} class="flex items-center gap-2 text-ink hover:text-accent">
+                    <Icon name={icon} class="size-5" />
+                    {label}
+                </a>
+            </li>
+        {/each}
+    </ul>
+</div>
 
-<section class="mt-14" aria-labelledby="featured">
+<section class="mt-12" aria-labelledby="featured">
     <h2 id="featured">Featured projects</h2>
-    <ul class="mt-4 border-t border-rule">
+    <ul class="mt-4 space-y-3">
         {#each featured as { name, description, url } (name)}
-            <li class="border-b border-rule py-4">
-                <a href={url} class="font-mono">{name}</a>
-                <p>{description}</p>
+            <li>
+                <a href={url} class="block rounded-lg border border-rule bg-card p-5 hover:border-accent">
+                    <span class="font-mono">{name}</span>
+                    <span class="block text-ink">{description}</span>
+                </a>
             </li>
         {/each}
     </ul>
 </section>
 
-<p class="mt-14 text-sm">
+<p class="mt-12 text-sm">
     Articles and photos shown are licensed under
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> by the author.
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="font-bold">CC BY-NC-SA 4.0</a>
+    by the author.
 </p>

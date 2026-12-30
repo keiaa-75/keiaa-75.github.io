@@ -92,9 +92,9 @@
 	</div>
 </header>
 
-<dialog bind:this={menu} aria-label="Menu" class="m-0 h-dvh max-h-none w-full max-w-none bg-paper text-ink">
+<dialog bind:this={menu} aria-label="Menu" class="m-0 h-dvh max-h-none w-full max-w-none bg-tint text-ink">
 	<div class="flex min-h-full flex-col">
-		<div class="border-b border-rule">
+		<div class="border-b border-rule, bg-paper">
 			<div class="grid h-14 grid-cols-[2.5rem_1fr_2.5rem] items-center px-3">
 				<button type="button" class="flex p-2 text-ink/60" aria-label="Close menu" onclick={() => menu.close()}>
 					<Icon name="close" class="size-5" />
