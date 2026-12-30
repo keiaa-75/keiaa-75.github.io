@@ -105,7 +105,7 @@
 			</div>
 		</div>
 
-		<nav aria-label="Main" class="py-3">
+		<nav aria-label="Main" class="pb-3">
 			{@render links('', 'px-5 py-3 text-base')}
 		</nav>
 
