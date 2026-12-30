@@ -35,3 +35,49 @@
     font-weight: 200 700;/* variable font */
     font-display: swap;
 }
+
+@theme {
+    --color-paper: #faf9f7;
+    --color-ink: #1c1e24;
+    --color-accent: #b3173a;
+    --color-rule: #e2dfda;
+
+    --font-heading: 'Lato', sans-serif;
+    --font-body: 'Source Sans 3', sans-serif;
+    --font-mono: 'Cascadia Mono', monospace;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        font-size: 1.125rem;
+        line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+        font-family: var(--font-heading);
+        font-weight: 400;
+        line-height: 1.2;
+    }
+
+    h1 { font-size: 2.25rem; }
+    h2 { font-size: 1.5rem; }
+
+    main a {
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 3px;
+    }
+
+    ::selection {
+        background-color: var(--color-accent);
+        color: var(--color-paper);
+    }
+}
