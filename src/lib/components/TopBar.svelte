@@ -9,6 +9,8 @@
         { href: '/about', label: 'About' }
     ];
 
+    const menuSections = [{ href: '/', label: 'Home' }, ...sections];
+
     let menu: HTMLDialogElement;
 
     const isCurrent = (href: string) =>
@@ -25,9 +27,9 @@
     </a>
 {/snippet}
 
-{#snippet links(listClass: string, linkClass: string)}
+{#snippet links(items: typeof sections, listClass: string, linkClass: string)}
     <ul class={listClass}>
-        {#each sections as { href, label } (href)}
+        {#each items as { href, label } (href)}
             <li>
                 <a
                     {href}
@@ -59,7 +61,7 @@
         {@render brand()}
 
         <nav aria-label="Main" class="hidden md:block">
-            {@render links('flex gap-6', 'py-1 text-base')}
+            {@render links(sections, 'flex gap-6', 'py-1 text-base')}
         </nav>
     </div>
 </header>
@@ -69,16 +71,18 @@
     aria-label="Menu"
     class="m-0 h-dvh max-h-none w-full max-w-none bg-paper text-ink"
 >
-    <div class="grid h-14 grid-cols-[2.5rem_1fr_2.5rem] items-center border-b border-rule px-3">
-        <button type="button" class="p-2 text-ink/60" aria-label="Close menu" onclick={() => menu.close()}>
-            <svg viewBox="0 0 24 24" class="size-5" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M5 5l14 14M19 5L5 19" />
-            </svg>
-        </button>
-        {@render brand()}
+    <div class="border-b border-rule">
+        <div class="grid h-14 grid-cols-[2.5rem_1fr_2.5rem] items-center px-3">
+            <button type="button" class="p-2 text-ink/60" aria-label="Close menu" onclick={() => menu.close()}>
+                <svg viewBox="0 0 24 24" class="size-5" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 5l14 14M19 5L5 19" />
+                </svg>
+            </button>
+            {@render brand()}
+        </div>
     </div>
 
     <nav aria-label="Main" class="px-5 py-6">
-        {@render links('space-y-3', 'py-1 text-lg')}
+        {@render links(menuSections, 'space-y-3', 'py-1 text-lg')}
     </nav>
 </dialog>
