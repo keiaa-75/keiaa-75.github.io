@@ -4,14 +4,13 @@
 	import Icon from './Icon.svelte';
 
 	const sections = [
-		{ href: '/', label: 'Home', icon: 'home' },
-		{ href: '/projects', label: 'Projects', icon: 'projects' },
-		{ href: '/articles', label: 'Articles', icon: 'articles' },
-		{ href: '/photos', label: 'Photos', icon: 'photos' },
-		{ href: '/about', label: 'About', icon: 'about' }
+		{ href: '/', label: 'Home' },
+		{ href: '/projects', label: 'Projects' },
+		{ href: '/articles', label: 'Articles' },
+		{ href: '/photos', label: 'Photos' },
+		{ href: '/about', label: 'About' }
 	];
 
-	// Replace the two placeholder URLs
 	const socials = [
 		{ href: 'https://github.com/keiaa-75', label: 'GitHub', icon: 'github' },
 		{ href: 'https://www.linkedin.com/', label: 'LinkedIn', icon: 'linkedin' }
@@ -35,15 +34,14 @@
 
 {#snippet links(listClass: string, linkClass: string)}
 	<ul class={listClass}>
-		{#each sections as { href, label, icon } (href)}
+		{#each sections as { href, label } (href)}
 			<li class="flex">
 				<a
 					{href}
 					onclick={() => menu.close()}
 					aria-current={isCurrent(href) ? 'page' : undefined}
-					class="flex w-full items-center gap-3 font-bold tracking-wide uppercase hover:text-accent aria-[current=page]:bg-accent aria-[current=page]:text-paper {linkClass}"
+					class="flex w-full items-center font-bold tracking-wide uppercase hover:text-accent aria-[current=page]:bg-accent aria-[current=page]:text-paper {linkClass}"
 				>
-					<Icon name={icon} />
 					{label}
 				</a>
 			</li>

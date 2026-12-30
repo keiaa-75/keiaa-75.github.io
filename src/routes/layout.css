@@ -74,7 +74,7 @@
 
     main a {
         color: var(--color-accent);
-        text-decoration: underline;
+        text-decoration: none;
         text-underline-offset: 0.2em;
     }
 
