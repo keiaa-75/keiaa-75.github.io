@@ -15,3 +15,15 @@ export const featured = [
         url: 'https://github.com/keiaa-75/safepoint'
     }
 ];
+
+export const contributed = [
+    {
+        name: 'simplenote-android',
+        description: "Fixed Markdown title issue and resolved three blocking review findings in the codebase.",
+        url: 'https://github.com/Automattic/simplenote-android'
+    },
+    {
+        name: 'patnub.ai',
+        description: "Co-developed the application backend and hooked up integration with a custom LLM engine."
+    }
+]

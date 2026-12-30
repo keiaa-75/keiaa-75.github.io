@@ -1,6 +1,7 @@
 <script lang="ts">
     import Icon from '#lib/components/Icon.svelte';
-    import { featured } from '#lib/data/projects.ts';
+    import ProjectList from '#lib/components/ProjectList.svelte';
+    import { featured, contributed } from '#lib/data/projects.ts';
 
     const links = [
         {
@@ -26,8 +27,8 @@
     ];
 </script>
 
-<div class="rounded-lg border border-rule bg-card p-6 md:p-8">
-    <h1>Hi, I'm Keiaa.</h1>
+<div class="rounded-xl border border-rule bg-card p-6 shadow-card md:p-8">
+    <p class="text-3xl">Hi, I'm Keiaa!</p>
     <p class="mt-3 text-xl">Let's create our tomorrow.</p>
 
     <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-3">
@@ -42,19 +43,8 @@
     </ul>
 </div>
 
-<section class="mt-12" aria-labelledby="featured">
-    <h2 id="featured">Featured projects</h2>
-    <ul class="mt-4 space-y-3">
-        {#each featured as { name, description, url } (name)}
-            <li>
-                <a href={url} class="block rounded-lg border border-rule bg-card p-5 hover:border-accent">
-                    <span class="font-mono">{name}</span>
-                    <span class="block text-ink">{description}</span>
-                </a>
-            </li>
-        {/each}
-    </ul>
-</section>
+<ProjectList title="Featured projects" projects={featured} />
+<ProjectList title="Contributed to" projects={contributed} />
 
 <p class="mt-12 text-sm">
     Articles and photos shown are licensed under
